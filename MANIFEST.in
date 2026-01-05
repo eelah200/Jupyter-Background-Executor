@@ -1,0 +1,21 @@
+include package.json
+include install.json
+include tsconfig.json
+include pyproject.toml
+include setup.py
+
+graft jupyter_background_executor
+graft src
+graft style
+
+# [핵심] worker.py를 강제로 포함시킴
+include jupyter_background_executor/worker.py
+
+# 빌드된 프론트엔드 자산 포함
+graft jupyter_background_executor/labextension
+
+# 불필요한 파일 제외
+global-exclude *.pyc
+global-exclude __pycache__
+global-exclude .git
+global-exclude .ipynb_checkpoints
