@@ -42,15 +42,18 @@ Uninstall
 To remove the extension, execute:
 ```bash
 pip uninstall jupyter_background_executor
+```
 
 Troubleshoot
 If you are seeing the frontend extension, but it is not working, check that the server extension is enabled:
 ```bash
 jupyter server extension list
+```
 
 If the server extension is installed and enabled, but you are not seeing the frontend extension, check the frontend extension is installed:
 ```bash
 jupyter labextension list
+```
 
 Contributing
 Development install
@@ -71,6 +74,7 @@ jupyter server extension enable jupyter_background_executor
 
 # Rebuild extension Typescript source after making changes
 jlpm build
+```
 
 You can watch the source directory and run JupyterLab at the same time in different terminals to watch for changes in the extension's source and automatically rebuild the extension.
 ```bash
@@ -79,18 +83,21 @@ jlpm watch
 
 # Run JupyterLab in another terminal
 jupyter lab
+```
 
 With the watch command running, every saved change will immediately be built locally and available in your running JupyterLab. Refresh JupyterLab to load the change in your browser (you may need to wait several seconds for the extension to be rebuilt).
 
 By default, the jlpm build command generates the source maps for this extension to make it easier to debug using the browser dev tools. To also generate source maps for the JupyterLab core extensions, you can run the following command:
 ```bash
 jupyter lab build --minimize=False
+```
 
 Development uninstall
 ```bash
 # Server extension must be manually disabled in develop mode
 jupyter server extension disable jupyter_background_executor
 pip uninstall jupyter_background_executor
+```
 
 In development mode, you will also need to remove the symlink created by jupyter labextension develop command. To find its location, you can run jupyter labextension list to figure out where the labextensions folder is located. Then you can remove the symlink named jupyterlab-background-executor within that folder.
 
@@ -102,10 +109,12 @@ Install test dependencies (needed only once):
 pip install -e ".[test]"
 # Each time you install the Python package, you need to restore the front-end extension link
 jupyter labextension develop . --overwrite
+```
 
 To execute them, run:
 ```bash
 pytest -vv -r ap --cov jupyter_background_executor
+```
 
 Frontend tests
 This extension is using Jest for JavaScript code testing.
@@ -113,6 +122,7 @@ To execute them, execute:
 ```bash
 jlpm
 jlpm test
+```
 
 Integration tests
 This extension uses Playwright for the integration tests (aka user level tests). More precisely, the JupyterLab helper Galata is used to handle testing the extension in JupyterLab.
