@@ -36,6 +36,7 @@ This extension is composed of a Python package named `jupyter_background_executo
 To install the extension, execute:
 ```bash
 pip install jupyter_background_executor
+```
 
 Uninstall
 To remove the extension, execute:
